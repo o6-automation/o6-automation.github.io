@@ -1221,11 +1221,15 @@
 </tr>
 <tr>
 <td><code>-t</code>, <code>--types-array &lt;name&gt;</code></td>
-<td>Custom types array to bind against, e.g. <code>UA_TYPES_DI</code>. Repeatable; also emits the matching include — see <a href="../datatypes/#wiring-it-to-ncc-c">Datatype tables</a>.</td>
+<td>Custom types array to bind against, e.g. <code>UA_TYPES_DI</code>. Repeat in dependency-first order; also emits the matching include — see <a href="../datatypes/#wiring-it-to-ncc-c">Datatype tables</a>.</td>
 </tr>
 <tr>
 <td><code>--types-metadata &lt;path&gt;</code></td>
 <td>Optional datatype metadata from <code>ncc c datatypes</code>; repeat for dependencies outside the output directory.</td>
+</tr>
+<tr>
+<td><code>--namespaceMap &lt;index:uri&gt;</code></td>
+<td>Compile-time namespace plan for external datatype tables; inferred from ncc metadata when present. Repeatable.</td>
 </tr>
 <tr>
 <td><code>--bsd &lt;file&gt;</code></td>
@@ -1243,7 +1247,7 @@
 </table>
 <p><code>-h</code>, <code>--help</code> shows command help. Relative paths resolve from the working directory.
 Optional file lists default to empty; <code>-v</code> defaults to zero occurrences.
-Split development headers are required; an <code>open62541.h</code>-only installation is unsupported.</p>
+Generated includes support split development headers and amalgamated <code>open62541.h</code> installations.</p>
 <h2 id="inputs-and-output">Inputs and output<a class="headerlink" href="#inputs-and-output" title="Permanent link">&para;</a></h2>
 <p>The input and every <code>-e</code> value are NodeSet XML files. Supply all dependencies,
 including transitive ones; open62541 does not accept o6\Python's bundled shorthand.

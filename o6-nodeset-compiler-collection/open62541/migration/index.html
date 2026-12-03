@@ -1369,8 +1369,9 @@ upstream-generated datatype <code>.c</code> and <code>.h</code> files:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ncc<span class="w"> </span>c<span class="w"> </span>MyModel.xml<span class="w"> </span>-e<span class="w"> </span>Opc.Ua.NodeSet2.xml<span class="w"> </span>--bsd<span class="w"> </span>MyTypes.bsd<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>-t<span class="w"> </span>UA_TYPES_MYMODEL<span class="w"> </span>--shortname<span class="w"> </span>namespace_mymodel_generated<span class="w"> </span>-o<span class="w"> </span>generated
 </span></code></pre></div>
-<p>No metadata or table regeneration is required; preserve array order, output
-basename and runtime namespace assumptions. See
+<p>Use tables from the matching open62541 revision, including their generated
+internal headers. Preserve array order and output basename, and pass the same
+<code>--namespaceMap INDEX:URI</code> plan to both generators. Older tables need regeneration. See
 <a href="../datatypes/#reuse-upstream-tables">external datatype tables</a>.</p>
 <h2 id="generate-datatype-tables-with-ncc">Replace datatype generation while keeping filenames and symbols<a class="headerlink" href="#generate-datatype-tables-with-ncc" title="Permanent link">&para;</a></h2>
 <p>Replace <code>generate_datatypes.py</code>, keeping the output basename to preserve

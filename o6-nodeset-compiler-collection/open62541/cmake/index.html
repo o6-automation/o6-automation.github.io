@@ -1419,7 +1419,7 @@ or replaced by defaults even when initialization returns <code>Good</code>.</p>
 </tr>
 <tr>
 <td>Custom datatype registries</td>
-<td>One server per registry; repeated initialization and sharing between servers with different namespace orders are unsupported.</td>
+<td>Each C loader creates server-owned copies of the immutable descriptors. Repeated initialization on the same server is unsupported.</td>
 </tr>
 </tbody>
 </table>
